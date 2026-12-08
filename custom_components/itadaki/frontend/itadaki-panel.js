@@ -3433,8 +3433,8 @@ Q.prototype = {
 						}), V("filter", t, { evt: e }), i && e.preventDefault();
 						return;
 					}
-				} else if (l && (l = l.split(",").some(function(r) {
-					if (r = P(c, r.trim(), n, !1), r) return H({
+				} else if (l &&= l.split(",").some(function(r) {
+					if (r = P(c, r.trim(), n, !1)) return H({
 						sortable: t,
 						rootEl: r,
 						name: "filter",
@@ -3442,7 +3442,7 @@ Q.prototype = {
 						fromEl: n,
 						toEl: n
 					}), V("filter", t, { evt: e }), !0;
-				}), l)) {
+				})) {
 					i && e.preventDefault();
 					return;
 				}
