@@ -5,12 +5,11 @@ from __future__ import annotations
 
 import hashlib
 import io
-from urllib.parse import urlparse
-from urllib.request import Request, urlopen
 
 from PIL import Image, ImageOps
 
 from .errors import InvalidRequestError
+from .web import fetch
 
 IMAGE_PATH = "/api/itadaki/images/"
 MAX_IMAGE_BYTES = 8 * 1024 * 1024
@@ -52,7 +51,6 @@ MAX_SIDE = 1600
 # Cards are about 300 px wide; twice that stays sharp on high-density screens.
 THUMBNAIL_SIDE = 640
 _FORMATS = ("JPEG", "PNG", "WEBP", "GIF")
-_DOWNLOAD_TIMEOUT = 20
 
 
 def thumbnail_url(url: str | None) -> str | None:
@@ -77,13 +75,6 @@ def as_jpeg(data: bytes, max_side: int) -> bytes:
 
 def download(url: str) -> bytes:
     """The photo at url, refused when it is not a picture or too large to keep."""
-    if urlparse(url).scheme not in ("http", "https"):
-        raise InvalidRequestError(f"not a web address: {url}")
-    request = Request(url, headers={"User-Agent": "Mozilla/5.0 (compatible; recipe app)", "Accept": "image/*"})
-    try:
-        with urlopen(request, timeout=_DOWNLOAD_TIMEOUT) as response:
-            data = response.read(MAX_IMAGE_BYTES + 1)
-    except (OSError, ValueError) as err:
-        raise InvalidRequestError(f"could not download {url}: {err}", key="fetch_failed") from err
+    data, _ = fetch(url, "image/*", MAX_IMAGE_BYTES + 1)
     image_type(data)
     return data
