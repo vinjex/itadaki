@@ -2,6 +2,11 @@
 
 Use **Add** on the recipe list and paste the address of a recipe page.
 
+To fill the address in from elsewhere (a bookmarklet, a phone shortcut, a link), open the panel
+at `/itadaki/add?url=` followed by the encoded page address, for example
+`https://ha.example/itadaki/add?url=https%3A%2F%2Frecipes.example%2Fcurry`. The import does not
+start until you press **Import**.
+
 Most recipe sites embed the recipe as structured data for search engines. Itadaki reads that
 directly, without AI, and opens the result as a draft at once, with the page's photo saved
 alongside. Keywords, category and cuisine on the page are linked to your existing tags.

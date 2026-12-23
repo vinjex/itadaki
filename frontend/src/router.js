@@ -4,13 +4,13 @@
 
 import { CATALOGS } from "./catalog.js";
 
-export function pathFor({ view, id }) {
+export function pathFor({ view, id, url }) {
   switch (view) {
     case "recipe": return `/recipe/${id}`;
     case "edit": return `/recipe/${id}/edit`;
     case "draft": return `/draft/${id}`;
     case "new": return "/new";
-    case "add": return "/add";
+    case "add": return url ? `/add?${new URLSearchParams({ url })}` : "/add";
     case "manage": return "/manage";
     case "languages": return "/manage/languages";
     case "ai": return "/manage/ai";
@@ -21,8 +21,10 @@ export function pathFor({ view, id }) {
   }
 }
 
-export function viewFor(path = "") {
+export function viewFor(path = "", search = "") {
   const [, first, id, extra] = path.split("/");
+  const url = new URLSearchParams(search).get("url");
+  if (first === "add" && url) return { view: "add", url };
   if (first === "recipe" && id) return extra === "edit" ? { view: "edit", id } : { view: "recipe", id };
   if (first === "draft" && id) return { view: "draft", id };
   if (first === "new") return { view: "new" };

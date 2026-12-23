@@ -1244,13 +1244,13 @@ var qe = {
 	"my"
 ]), Xe = (e) => !Ye.has(e.split("-")[0]);
 // src/router.js
-function Ze({ view: e, id: t }) {
+function Ze({ view: e, id: t, url: n }) {
 	switch (e) {
 		case "recipe": return `/recipe/${t}`;
 		case "edit": return `/recipe/${t}/edit`;
 		case "draft": return `/draft/${t}`;
 		case "new": return "/new";
-		case "add": return "/add";
+		case "add": return n ? `/add?${new URLSearchParams({ url: n })}` : "/add";
 		case "manage": return "/manage";
 		case "languages": return "/manage/languages";
 		case "ai": return "/manage/ai";
@@ -1260,20 +1260,23 @@ function Ze({ view: e, id: t }) {
 		default: return "";
 	}
 }
-function Qe(e = "") {
-	let [, t, n, r] = e.split("/");
-	return t === "recipe" && n ? r === "edit" ? {
+function Qe(e = "", t = "") {
+	let [, n, r, i] = e.split("/"), a = new URLSearchParams(t).get("url");
+	return n === "add" && a ? {
+		view: "add",
+		url: a
+	} : n === "recipe" && r ? i === "edit" ? {
 		view: "edit",
-		id: n
+		id: r
 	} : {
 		view: "recipe",
-		id: n
-	} : t === "draft" && n ? {
+		id: r
+	} : n === "draft" && r ? {
 		view: "draft",
-		id: n
-	} : t === "new" ? { view: "new" } : t === "add" ? { view: "add" } : t === "manage" && (n === "languages" || n === "ai" || n === "shopping" || n === "storage") ? { view: n } : t === "manage" ? Object.hasOwn(Ue, n ?? "") ? {
+		id: r
+	} : n === "new" ? { view: "new" } : n === "add" ? { view: "add" } : n === "manage" && (r === "languages" || r === "ai" || r === "shopping" || r === "storage") ? { view: r } : n === "manage" ? Object.hasOwn(Ue, r ?? "") ? {
 		view: "catalog",
-		id: n
+		id: r
 	} : { view: "manage" } : { view: "list" };
 }
 function $e(e, t, n = !1) {
@@ -2709,6 +2712,7 @@ var Rt = class extends D {
 		api: { attribute: !1 },
 		t: { attribute: !1 },
 		ai: { type: Boolean },
+		url: {},
 		instructions: { attribute: !1 },
 		_noData: { state: !0 },
 		_busy: { state: !0 },
@@ -2741,7 +2745,7 @@ var Rt = class extends D {
       <form class="card" @submit=${this._import}>
         <h2>${e("importTitle")}</h2>
         <label for="url">${e("url")}</label>
-        <itadaki-text id="url" type="url" placeholder="https://" @input=${() => this._noData = !1}></itadaki-text>
+        <itadaki-text id="url" type="url" .value=${this.url ?? ""} placeholder="https://" @input=${() => this._noData = !1}></itadaki-text>
         ${this.ai ? E : T`<div class="muted" style="margin-top:12px">${e("importNoAi")}</div>`}
         <div class="row" style="margin-top:16px">
           <button class="btn" type="submit" ?disabled=${this._busy}>${e("import")}</button>
@@ -6198,7 +6202,7 @@ var ga = /* @__PURE__ */ new Set([
 			...this._settings,
 			...e.detail
 		}}>
-        ${this._settings ? this._screen(Qe(this.route?.path), t, e) : T`<itadaki-page .t=${t} home ?narrow=${this.narrow}>
+        ${this._settings ? this._screen(Qe(this.route?.path, location.search), t, e) : T`<itadaki-page .t=${t} home ?narrow=${this.narrow}>
               ${this._error ? T`<div class="error">${t.error(this._error)}</div>` : E}
             </itadaki-page>`}
       </div>
@@ -6208,7 +6212,7 @@ var ga = /* @__PURE__ */ new Set([
 		let { languages: r, instructions: i, ai: a } = this._settings, o = !!this.hass.user?.is_admin;
 		switch (!o && ga.has(e.view) && (e = { view: "list" }), e.view) {
 			case "recipe": return T`<itadaki-recipe .api=${this.api} .t=${t} lang=${n} .languages=${r} ?ai=${a} .instructions=${i} .recipeId=${e.id}></itadaki-recipe>`;
-			case "add": return T`<itadaki-import .api=${this.api} .t=${t} ?ai=${a} .instructions=${i}></itadaki-import>`;
+			case "add": return T`<itadaki-import .api=${this.api} .t=${t} .url=${e.url ?? ""} ?ai=${a} .instructions=${i}></itadaki-import>`;
 			case "new":
 			case "edit": return T`<itadaki-edit .api=${this.api} .t=${t} lang=${n} .languages=${r} .recipeId=${e.id}></itadaki-edit>`;
 			case "draft": return T`<itadaki-draft .api=${this.api} .t=${t} lang=${n} .languages=${r} ?ai=${a} .instructions=${i} .draftId=${e.id}></itadaki-draft>`;

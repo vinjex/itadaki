@@ -14,6 +14,7 @@ class ItadakiImport extends LitElement {
     api: { attribute: false },
     t: { attribute: false },
     ai: { type: Boolean },
+    url: {},
     instructions: { attribute: false },
     _noData: { state: true },
     _busy: { state: true },
@@ -52,7 +53,7 @@ class ItadakiImport extends LitElement {
       <form class="card" @submit=${this._import}>
         <h2>${t("importTitle")}</h2>
         <label for="url">${t("url")}</label>
-        <itadaki-text id="url" type="url" placeholder="https://" @input=${() => (this._noData = false)}></itadaki-text>
+        <itadaki-text id="url" type="url" .value=${this.url ?? ""} placeholder="https://" @input=${() => (this._noData = false)}></itadaki-text>
         ${this.ai ? nothing : html`<div class="muted" style="margin-top:12px">${t("importNoAi")}</div>`}
         <div class="row" style="margin-top:16px">
           <button class="btn" type="submit" ?disabled=${this._busy}>${t("import")}</button>

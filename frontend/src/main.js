@@ -66,7 +66,7 @@ class ItadakiPanel extends LitElement {
     return html`
       <div @navigate=${this._navigate} @settings-changed=${(e) => (this._settings = { ...this._settings, ...e.detail })}>
         ${this._settings
-          ? this._screen(viewFor(this.route?.path), t, lang)
+          ? this._screen(viewFor(this.route?.path, location.search), t, lang)
           : html`<itadaki-page .t=${t} home ?narrow=${this.narrow}>
               ${this._error ? html`<div class="error">${t.error(this._error)}</div>` : nothing}
             </itadaki-page>`}
@@ -81,7 +81,7 @@ class ItadakiPanel extends LitElement {
     if (!admin && MANAGE_VIEWS.has(v.view)) v = { view: "list" };
     switch (v.view) {
       case "recipe": return html`<itadaki-recipe .api=${this.api} .t=${t} lang=${lang} .languages=${languages} ?ai=${ai} .instructions=${instructions} .recipeId=${v.id}></itadaki-recipe>`;
-      case "add": return html`<itadaki-import .api=${this.api} .t=${t} ?ai=${ai} .instructions=${instructions}></itadaki-import>`;
+      case "add": return html`<itadaki-import .api=${this.api} .t=${t} .url=${v.url ?? ""} ?ai=${ai} .instructions=${instructions}></itadaki-import>`;
       case "new":
       case "edit": return html`<itadaki-edit .api=${this.api} .t=${t} lang=${lang} .languages=${languages} .recipeId=${v.id}></itadaki-edit>`;
       case "draft": return html`<itadaki-draft .api=${this.api} .t=${t} lang=${lang} .languages=${languages} ?ai=${ai} .instructions=${instructions} .draftId=${v.id}></itadaki-draft>`;
