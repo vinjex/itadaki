@@ -210,6 +210,9 @@ console.log("saved review-changes.png");
 await page.setViewportSize(DESKTOP);
 
 const imported = await readyDraft(call, (await call("import_url", { url: fakes.page })).draft_id);
+// A photo new to the browser is painted after the rest, which shifts corner pixels between
+// runs; a first visit caches it, as earlier pages do for every other shot.
+await open(page, `/draft/${imported}`);
 await shoot(page, `/draft/${imported}`, "review-import.png");
 await shoot(page, "", "drafts.png");
 
