@@ -35,6 +35,12 @@ phone screen.
 
 ![A recipe on a phone](images/recipe-phone.png)
 
+To open Itadaki straight from the home screen, add a shortcut to the dashboard path `/itadaki`
+in the Home Assistant app (Settings → Companion app → Manage shortcuts on Android). If your
+launcher lets you change a shortcut's picture, use the Itadaki icon:
+
+![The Itadaki icon for home screen shortcuts](images/shortcut-icon.png)
+
 ## Where the data lives
 
 Everything is in one SQLite file in Home Assistant's config folder, with photos next to it,
